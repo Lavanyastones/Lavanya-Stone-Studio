@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lavanya Stone Studio — Where Grace Meets Stone</title>
+  <meta name="description" content="Premium White Marble & Granite. Headquartered in Chittorgarh.">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------- */
+    /* 1. Global Variables & Base Reset */
+    /* -------------------------------------- */
+    :root {
+      var(--color-primary): #d4af37;
+      --color-primary: #d4af37; /* Metallic Gold */
+      --color-secondary: #b5952f; /* Darker Gold */
+      --color-dark: #0f0f0f; /* Deep Black */
+      --color-text: #cccccc; /* Soft Light Gray */
+      --color-muted: #888888;
+      --color-bg: #1a1a1a; /* Charcoal Base */
+      --color-card: #242424; /* Lighter Charcoal for cards */
+      --color-glass: rgba(20, 20, 20, 0.85);
+
+      --max-width: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box; margin: 0; padding: 0;
+    }
+    
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    a:hover { color: var(--color-secondary); }
+    
+    .wrap {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .small { font-size: 0.8125rem; color: var(--color-muted); }
+
+    /* -------------------------------------- */
+    /* 2. Header / Navigation */
+    /* -------------------------------------- */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(10px);
+      background: var(--color-glass);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-wrap {
+      display: flex; align-items: center; gap: 1.5rem; padding: 1rem 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 1rem; }
+
+    /* NEW: Image Logo Styling */
+    .brand-logo {
+      height: 45px; /* Adjust height as needed */
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem; margin: 0;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    nav { margin-left: auto; display: flex; gap: 1rem; align-items: center; }
+
+    nav a {
+      color: #ffffff; font-weight: 600; padding: 0.5rem 0.75rem;
+      border-radius: 4px; font-size: 0.9rem; text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav a:hover { color: var(--color-primary); }
+
+    .cta-top {
+      background: var(--color-primary); color: var(--color-dark) !important;
+      padding: 0.5rem 1.25rem; border-radius: 4px; font-weight: 800;
+      transition: all 0.25s ease;
+    }
+    .cta-top:hover {
+      background: var(--color-secondary); transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* -------------------------------------- */
+    /* 3. Hero Section */
+    /* -------------------------------------- */
+    .hero {
+      padding-top: 6rem; padding-bottom: 6rem; min-height: 85vh;
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+
+    .parallax-bg {
+      position: absolute; inset: 0;
+      /* Optional: You can change this background to a postimg link too if you want */
+      background-image: url('https://images.unsplash.com/photo-1598322631527-0985a153835e?auto=format&fit=crop&w=1920&q=80'); 
+      background-size: cover; background-position: center;
+      opacity: 0.4; transform: translateZ(0);
+    }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(15,15,15,0.9) 0%, rgba(26,26,26,0.7) 100%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 3; display: grid;
+      grid-template-columns: 1fr 400px; gap: 3rem; align-items: center; width: 100%;
+    }
+
+    .eyebrow {
+      color: var(--color-primary); font-weight: 800; text-transform: uppercase;
+      letter-spacing: 3px; font-size: 0.85rem; margin-bottom: 1rem;
+    }
+
+    .headline { font-size: 4rem; line-height: 1.1; margin-top: 0; text-transform: capitalize; }
+    .lead { color: #dddddd; margin-top: 1.5rem; font-size: 1.125rem; max-width: 600px; }
+    
+    .hero-cta { margin-top: 2.5rem; display: flex; gap: 1rem; }
+    .btn {
+      padding: 0.875rem 1.75rem; border-radius: 4px; border: none; cursor: pointer;
+      font-weight: 700; text-align: center; transition: all 0.3s ease;
+      text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--color-primary); color: var(--color-dark); }
+    .btn-primary:hover { background: #ffffff; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2); }
+    .btn-ghost { background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary); }
+    .btn-ghost:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+
+    .hero-card {
+      background: rgba(36, 36, 36, 0.8); backdrop-filter: blur(12px);
+      padding: 2rem; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* NEW: Owner Profile Styling */
+    .owner-profile { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 0.5rem; }
+    .owner-img {
+      width: 80px; height: 80px; border-radius: 50%; 
+      object-fit: cover; border: 2px solid var(--color-primary);
+    }
+    .owner-info { display: flex; flex-direction: column; }
+    .owner-info h3 { margin: 0; font-size: 1.5rem; color: var(--color-primary); }
+    .owner-info .meta { color: #ffffff; font-weight: 600; letter-spacing: 1px; font-size: 0.9rem; text-transform: uppercase; }
+
+    /* -------------------------------------- */
+    /* 4. Sections & Components */
+    /* -------------------------------------- */
+    section { padding: 6rem 0; }
+    .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #ffffff; }
+    .section-title span { color: var(--color-primary); }
+    .section-sub { text-align: center; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto; font-size: 1.1rem; }
+
+    .grid { display: grid; gap: 2rem; }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: var(--color-card); padding: 2rem; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05); transition: all 0.4s ease;
+    }
+    .card:hover { border-color: rgba(212, 175, 55, 0.4); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+
+    #model .icon { font-size: 2.5rem; color: var(--color-primary); margin-bottom: 1rem; }
+    #model h4 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+    /* Products Section */
+    .prod-card { padding: 0; overflow: hidden; }
+    .prod-card img { width: 100%; height: 300px; object-fit: cover; transition: transform 0.5s ease; }
+    .prod-card:hover img { transform: scale(1.05); }
+    .prod-content { padding: 1.5rem; text-align: center; }
+    .prod-content h4 { color: var(--color-primary); margin-bottom: 0.5rem; }
+
+    /* Contact Form */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+    .contact-info h4 { color: var(--color-primary); margin-bottom: 1.5rem; font-size: 1.5rem; }
+    .contact-info p { margin-bottom: 1.5rem; font-size: 1rem; }
+    .contact-info strong { color: #ffffff; display: block; margin-bottom: 0.25rem; }
+
+    label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #ffffff; font-size: 0.9rem; }
+    input, textarea, select {
+      width: 100%; padding: 0.875rem 1rem; border-radius: 4px; border: 1px solid #444;
+      margin-bottom: 1.5rem; font-size: 1rem; background: #121212; color: #fff; transition: border-color 0.3s ease;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--color-primary); outline: none; }
+
+    /* -------------------------------------- */
+    /* 5. Footer */
+    /* -------------------------------------- */
+    footer { background: var(--color-dark); border-top: 1px solid #333; padding: 4rem 0 2rem 0; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+    .footer-inner h4 { color: var(--color-primary); margin-bottom: 1rem; }
+    .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #222; color: var(--color-muted); font-size: 0.85rem; }
+
+    /* -------------------------------------- */
+    /* Responsive */
+    /* -------------------------------------- */
+    @media(max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .owner-profile { justify-content: center; } /* Centers profile on mobile */
+      .lead { margin: 1.5rem auto; }
+      .hero-cta { justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cols-2 { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .brand { justify-content: center; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav-wrap">
+      <div class="brand">
+        <img src="https://i.postimg.cc/cHkmdNwc/Screenshot-1.png" alt="Lavanya Stone Studio Logo" class="brand-logo">
+        <div>
+          <h1>Lavanya Stone Studio</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="#model">Our Model</a>
+        <a href="#collection">Collection</a>
+        <a href="#contact">Contact</a>
+        <a class="cta-top" href="#contact">Request Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="parallax-bg" id="parallaxBg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-left">
+        <div class="eyebrow">Premium Marble & Granite</div>
+        <h2 class="headline">Where Grace<br><span style="color:var(--color-primary)">Meets Stone.</span></h2>
+        <p class="lead">Specializing in high-demand White Marble and premium Granite. We bridge the gap between elegant marketing and robust production to deliver unparalleled quality for your spaces.</p>
+        
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#collection">View Collection</a>
+          <a class="btn btn-ghost" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        
+        <div class="owner-profile">
+          <img src="https://i.postimg.cc/DwcpRHpk/photo-2026-04-16-15-04-26.jpg" alt="Lavanya Agarwal" class="owner-img">
+          <div class="owner-info">
+            <h3>Lavanya Agarwal</h3>
+            <div class="meta">Founder & CEO</div>
+          </div>
+        </div>
+        
+        <hr style="margin:1.5rem 0; border:none; border-top:1px solid rgba(212,175,55,0.3)">
+        
+        <div style="line-height: 1.8; font-size: 0.95rem;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="color:var(--color-primary)">📱</span> +91 8903789778
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <span style="color:var(--color-primary)">✉️</span> lavanya@lavanystones.com
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:10px;">
+            <span style="color:var(--color-primary)">📍</span> 
+            <span>12, Kumbha Nagar, Chittorgarh,<br>RJ - 312001</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="wrap">
+      <h3 class="section-title">Our <span>Winning Model</span></h3>
+      <p class="section-sub">A streamlined infrastructure separating client relations from heavy production, ensuring seamless service and superior quality control.</p>
+
+      <div class="grid cols-2">
+        <div class="card" style="text-align: center;">
+          <div class="icon">🏛️</div>
+          <h4>Marketing & Deals Hub</h4>
+          <p class="small" style="font-size:1rem;"><strong>Office: Kumbha Nagar</strong></p>
+          <p style="margin-top: 1rem; color: var(--color-muted);">Our central hub dedicated to client consultations, marketing, and finalizing deals in a comfortable, professional environment.</p>
+        </div>
+
+        <div class="card" style="text-align: center;">
+          <div class="icon">⚙️</div>
+          <h4>Production & Storage Facility</h4>
+          <p class="small" style="font-size:1rem;"><strong>Factory: Kapasan Road</strong></p>
+          <p style="margin-top: 1rem; color: var(--color-muted);">A robust industrial space equipped with advanced machinery for precise cutting, polishing, and secure inventory storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collection" style="background: var(--color-dark);">
+    <div class="wrap">
+      <h3 class="section-title">Primary <span>Focus</span></h3>
+      <p class="section-sub">We focus exclusively on materials that consistently define luxury and remain in permanent demand.</p>
+
+      <div class="grid cols-2">
+        
+        <div class="card prod-card">
+          <img src="https://i.pinimg.com/736x/fe/ca/54/feca54c9d79b490462b4de0683fca425.jpg" alt="White Marble">
+          <div class="prod-content">
+            <h4>Premium White Marble</h4>
+            <p class="small">Timeless, elegant, and globally sought-after for high-end residential and commercial interiors.</p>
+          </div>
+        </div>
+
+        <div class="card prod-card">
+          <img src="https://i.pinimg.com/1200x/b9/71/fa/b971fa893caeee7accbc92cf05e15067.jpg" alt="Granite Selection">
+          <div class="prod-content">
+            <h4>High-Grade Granite</h4>
+            <p class="small">Exceptional durability with striking natural patterns, perfect for architectural cladding and countertops.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h3 class="section-title">Get in <span>Touch</span></h3>
+      <p class="section-sub">Reach out to our marketing office to request catalogues, discuss bulk pricing, or schedule a visit to our production facility.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h4>Studio Locations</h4>
+          
+          <p>
+            <strong>Corporate Office (Marketing & Deals)</strong>
+            12, Kumbha Nagar, Chittorgarh,<br>
+            RJ - 312001
+          </p>
+          
+          <p>
+            <strong>Factory (Production & Storage)</strong>
+            Plot 45, Kapasan Road Industrial Area,<br>
+            Chittorgarh, RJ
+          </p>
+
+          <div style="margin-top: 2rem; padding: 1.5rem; background: var(--color-card); border-left: 4px solid var(--color-primary); border-radius: 4px;">
+            <strong>Direct Contact</strong>
+            <p style="margin-bottom:0.5rem; margin-top:0.5rem;">+91 8903789778</p>
+            <p style="margin-bottom:0;"><a href="mailto:lavanya@lavanystones.com">lavanya@lavanystones.com</a></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="stoneForm">
+            <label for="name">Full Name / Company Name</label>
+            <input type="text" id="name" required placeholder="Enter your name">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="name@domain.com">
+
+            <label for="interest">Material Interest</label>
+            <select id="interest">
+              <option>White Marble (Bulk / Wholesale)</option>
+              <option>Granite Selection</option>
+              <option>Custom Architectural Order</option>
+              <option>General Inquiry</option>
+            </select>
+
+            <label for="message">Requirements</label>
+            <textarea id="message" rows="4" required placeholder="Please provide estimated quantities or specific queries..."></textarea>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <div class="brand" style="margin-bottom: 1rem;">
+            <img src="https://i.postimg.cc/cHkmdNwc/Screenshot-1.png" alt="LS Logo" style="height: 30px; width: auto;">
+            <h4 style="margin: 0; color: #fff;">Lavanya Stone Studio</h4>
+          </div>
+          <p class="small">Where grace meets stone. Sourcing and manufacturing the finest premium marble and granite for timeless spaces.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p class="small"><a href="#model">Our Model</a></p>
+          <p class="small"><a href="#collection">Collection</a></p>
+          <p class="small"><a href="#contact">Contact</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="small">Phone: +91 8903789778</p>
+          <p class="small">Email: lavanya@lavanystones.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 Lavanya Stone Studio. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle background parallax
+    window.addEventListener('scroll', () => {
+      const scroll = window.pageYOffset;
+      const parallax = document.getElementById('parallaxBg');
+      if(parallax) {
+        parallax.style.transform = `translateY(${scroll * 0.3}px)`;
+      }
+    });
+
+    // Simple form reset on submit
+    document.getElementById('stoneForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.textContent = 'Inquiry Sent ✓';
+      btn.style.background = '#4CAF50';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        this.reset();
+        btn.textContent = 'Send Inquiry';
+        btn.style.background = 'var(--color-primary)';
+        btn.style.color = 'var(--color-dark)';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
